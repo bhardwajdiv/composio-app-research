@@ -78,7 +78,7 @@ def main():
             w.writerow([("; ".join(r[c]) if isinstance(r[c], list) else r[c]) for c in cols]
                        + [src.get((ev.get(c) or {}).get("source"), "") for c in CHECKED_FIELDS])
     tpl = (ROOT / "agent" / "page_template.html").read_text(encoding="utf-8")
-    tpl = tpl.replace("__REPO__", os.getenv("REPO_URL", "https://github.com/YOUR_USER/composio-assignment"))
+    tpl = tpl.replace("__REPO__", os.getenv("REPO_URL", "https://github.com/bhardwajdiv/composio-app-research"))
     html = tpl.replace("/*__DATA__*/null", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"))
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     print("docs/index.html, docs/results.json, docs/results.csv written")

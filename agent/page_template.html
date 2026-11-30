@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolkit Readiness Atlas</title>
 <meta name="description" content="Agent-researched buildability of 100 apps as AI-agent toolkits: auth, access gates, API surface, MCP, with a verification loop and human-checked accuracy.">
-<link rel="alternate" type="application/json" href="results.json" title="Machine-readable results">
+<link rel="alternate" type="application/json" href="https://bhardwajdiv.github.io/composio-app-research/results.json" title="Machine-readable results">
 <style>
 :root{--bg:#fbfaf7;--panel:#fff;--ink:#1d1c1a;--muted:#6b6862;--line:#e6e2da;--accent:#3b5bdb;
   --good:#2f9e44;--warn:#e8a317;--bad:#d9480f;--none:#868e96;--chip:#f1efe9}
@@ -74,7 +74,7 @@ pre{background:var(--chip);border-radius:8px;padding:12px;overflow-x:auto}
       An agent researched every app from public docs, a verification loop checked its own citations, and a person hand-checked a random sample.</p>
     <div class="links">
       <a href="#findings">Findings table</a><a href="#verify">How it was verified</a><a href="#agent">The agent</a>
-      <a href="results.json">results.json</a><a href="results.csv">results.csv</a><a id="repo" href="__REPO__">Source repo</a>
+      <a href="https://bhardwajdiv.github.io/composio-app-research/results.json">results.json</a><a href="https://bhardwajdiv.github.io/composio-app-research/results.csv">results.csv</a><a id="repo" href="__REPO__">Source repo</a>
     </div>
   </header>
 
@@ -128,7 +128,7 @@ pre{background:var(--chip);border-radius:8px;padding:12px;overflow-x:auto}
     </div>
     <div class="panel" style="margin-top:12px">
       <h3>Run it yourself</h3>
-<pre>git clone __REPO__ && cd composio-assignment
+<pre>git clone __REPO__ && cd composio-app-research
 python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # or .venv/bin/pip
 cp .env.example .env        # add GEMINI_API_KEY (or ANTHROPIC_API_KEY), COMPOSIO_API_KEY, TAVILY_API_KEY
 cd agent
