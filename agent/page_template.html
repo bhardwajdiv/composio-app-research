@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolkit Readiness Atlas</title>
+<meta name="description" content="Agent-researched buildability of 100 apps as AI-agent toolkits: auth, access gates, API surface, MCP, with a verification loop and human-checked accuracy.">
+<link rel="alternate" type="application/json" href="results.json" title="Machine-readable results">
+<style>
+:root{--bg:#fbfaf7;--panel:#fff;--ink:#1d1c1a;--muted:#6b6862;--line:#e6e2da;--accent:#3b5bdb;
+  --good:#2f9e44;--warn:#e8a317;--bad:#d9480f;--none:#868e96;--chip:#f1efe9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141413;--panel:#1d1c1a;--ink:#ecebe7;--muted:#a19e96;
+  --line:#33312d;--accent:#7b93f5;--good:#51cf66;--warn:#fcc419;--bad:#ff8a4c;--none:#adb5bd;--chip:#272623}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:30px;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:20px;margin:44px 0 12px;letter-spacing:-.01em}
+h3{font-size:15px;margin:0 0 8px}
+p{margin:6px 0}
+a{color:var(--accent)}
+.sub{color:var(--muted);max-width:780px}
+.links{margin:12px 0 0;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:22px}
+.kpi .v{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.kpi .l{color:var(--muted);font-size:13px}
+.headlines{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.headlines li{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.bar{display:grid;grid-template-columns:150px 1fr 38px;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.bar .t{height:12px;border-radius:6px;background:var(--chip);overflow:hidden}
+.bar .f{height:100%;background:var(--accent);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.scroll{overflow-x:auto}
+.cell{display:inline-block;min-width:26px;text-align:center;border-radius:5px;padding:2px 6px;font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.v-build-now{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.v-build-with-friction{background:color-mix(in srgb,var(--warn) 22%,transparent);color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.v-needs-outreach{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.v-not-buildable{background:color-mix(in srgb,var(--none) 20%,transparent);color:var(--none)}
+.chip{display:inline-block;background:var(--chip);border-radius:5px;padding:0 6px;margin:1px 2px 1px 0;font-size:12px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;position:relative}
+.step b{display:block;margin-bottom:4px}
+.step.human{border-color:var(--warn);border-width:2px}
+.tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.step.human .tag{color:color-mix(in srgb,var(--warn) 70%,var(--ink))}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+input,select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+input{flex:1;min-width:180px}
+tr.row{cursor:pointer}
+tr.row:hover{background:var(--chip)}
+tr.detail td{background:var(--chip);font-size:12.5px}
+.q{color:var(--muted);font-style:italic}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.acc{font-size:34px;font-weight:700}
+.arrow{color:var(--muted);font-size:22px;margin:0 8px}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+pre{background:var(--chip);border-radius:8px;padding:12px;overflow-x:auto}
+.muted{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">Composio · AI Product Ops take-home</div>
+    <h1>Toolkit Readiness Atlas: 100 apps</h1>
+    <p class="sub">Which of these 100 apps can become an AI-agent toolkit <em>today</em>, and what blocks the rest?
+      An agent researched every app from public docs, a verification loop checked its own citations, and a person hand-checked a random sample.</p>
+    <div class="links">
+      <a href="#findings">Findings table</a><a href="#verify">How it was verified</a><a href="#agent">The agent</a>
+      <a href="results.json">results.json</a><a href="results.csv">results.csv</a><a id="repo" href="__REPO__">Source repo</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="grid kpis" id="kpis"></div>
+    <h2>The patterns</h2>
+    <ul class="headlines" id="headlines"></ul>
+  </section>
+
+  <section>
+    <h2>Where the easy wins are, by category</h2>
+    <div class="panel scroll"><table id="matrix"></table></div>
+    <p class="note">Cells = number of apps. Click a category name to filter the findings table.</p>
+    <div class="grid two" style="margin-top:12px">
+      <div class="panel"><h3>Auth methods (an app can have several)</h3><div id="auth"></div></div>
+      <div class="panel"><h3>Access: who can get credentials?</h3><div id="access"></div></div>
+      <div class="panel"><h3>MCP server already exists?</h3><div id="mcp"></div></div>
+      <div class="panel"><h3>Most common blockers</h3><div id="blockers"></div></div>
+    </div>
+  </section>
+
+  <section id="verify">
+    <h2>How we know it's right</h2>
+    <div class="grid two">
+      <div class="panel"><h3>Automated loop: citation checks passing</h3>
+        <div><span class="acc" id="a1"></span><span class="arrow">→</span><span class="acc" id="a2"></span></div>
+        <p class="muted" id="adesc"></p></div>
+      <div class="panel"><h3>Human check: random sample vs real docs</h3>
+        <div><span class="acc" id="h1"></span><span class="arrow">→</span><span class="acc" id="h2"></span></div>
+        <p class="muted" id="hdesc"></p></div>
+    </div>
+    <div class="grid two" style="margin-top:12px">
+      <div class="panel"><h3>Accuracy by field (human sample)</h3><div class="scroll"><table id="fieldacc"></table></div></div>
+      <div class="panel"><h3>What the loop corrected on its own</h3><div class="scroll" style="max-height:300px;overflow:auto"><table id="fixes"></table></div></div>
+    </div>
+    <div class="panel" style="margin-top:12px"><h3>Where it was still wrong (honest misses)</h3><div class="scroll"><table id="misses"></table></div></div>
+  </section>
+
+  <section id="agent">
+    <h2>The agent</h2>
+    <div class="flow">
+      <div class="step"><span class="tag">1 · Search</span><b>Find sources</b>3 targeted queries per app (auth, access/pricing, MCP) via <code>TAVILY_SEARCH</code> executed through the <b>Composio SDK</b>, plus the hint URL. Official domains ranked first.</div>
+      <div class="step"><span class="tag">2 · Read</span><b>Fetch pages</b>Up to 7 pages per app, cached to disk so every answer is reproducible.</div>
+      <div class="step"><span class="tag">3 · Extract</span><b>LLM fills the schema</b>From the sources only, and every checked field must cite a <em>verbatim quote</em> + source id.</div>
+      <div class="step"><span class="tag">4 · Verify</span><b>Check & re-research</b>Quote really on the page? Skeptic LLM agrees? Cross-field rules hold? If not, a targeted search and retry, up to 2 rounds.</div>
+      <div class="step human"><span class="tag">5 · Human</span><b>Sample + flagged</b>2 random apps per category plus everything the loop couldn't settle, checked by hand against live docs.</div>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3>Where a human was needed</h3>
+      <ul id="humanlist" style="margin:4px 0 0;padding-left:18px"></ul>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <h3>Run it yourself</h3>
+<pre>git clone __REPO__ && cd composio-assignment
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # or .venv/bin/pip
+cp .env.example .env        # add GEMINI_API_KEY (or ANTHROPIC_API_KEY), COMPOSIO_API_KEY, TAVILY_API_KEY
+cd agent
+python research.py 5        # pass 1 on the first 5 apps (omit the number for all 100)
+python verify.py            # pass 2: verification loop
+python human_check.py sample   # sheet for the human check -> score -> apply
+python build_page.py        # regenerates this page</pre>
+    </div>
+  </section>
+
+  <section id="findings">
+    <h2>Findings: all 100 apps</h2>
+    <div class="controls">
+      <input id="q" placeholder="Search app, auth, blocker…">
+      <select id="fcat"><option value="">All categories</option></select>
+      <select id="fver"><option value="">All verdicts</option></select>
+    </div>
+    <div class="panel scroll" style="padding:0"><table id="tbl"></table></div>
+    <p class="note">Click a row for evidence quotes and source links. ✓ = field passed the automated check, ⚑ = needed a human.</p>
+  </section>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const VERDICTS = ["build-now","build-with-friction","needs-outreach","not-buildable"];
+const VLABEL = {"build-now":"Build now","build-with-friction":"With friction","needs-outreach":"Needs outreach","not-buildable":"Not buildable"};
+const pct = (a,b) => b ? Math.round(100*a/b)+"%" : "–";
+const P = D.patterns, A = D.apps, n = P.n;
+const vc = Object.fromEntries(P.verdict);
+
+// KPIs
+$("#kpis").innerHTML = VERDICTS.map(v => `<div class="panel kpi"><div class="v">${vc[v]||0}</div><div class="l"><span class="pill v-${v}">${VLABEL[v]}</span></div></div>`).join("")
+  + `<div class="panel kpi"><div class="v">${(Object.fromEntries(P.mcp).official||0)}</div><div class="l">already ship an official MCP</div></div>`;
+
+// headlines: hand-written (data/headlines.json) if present, else generated from the data
+const top = P.primary_auth[0] || ["?",0];
+const acc = Object.fromEntries(P.access);
+const selfServe = (acc["self-serve-free"]||0)+(acc["self-serve-trial"]||0);
+const heads = D.headlines || [
+  `<b>${vc["build-now"]||0} of ${n}</b> apps can be built as toolkits today with self-serve credentials; ${vc["needs-outreach"]||0} need a partnership or sales conversation.`,
+  `<b>${esc(top[0])}</b> is the dominant auth (${pct(top[1],n)} of apps use it as their primary method).`,
+  `<b>${pct(selfServe,n)}</b> of apps let a developer get credentials alone (free or trial); the rest sit behind a paid plan, an approval process, or a sales gate.`,
+  `Most common blocker: <b>${esc((P.blockers[0]||["none"])[0])}</b>.`,
+];
+$("#headlines").innerHTML = heads.map(h => `<li>${h}</li>`).join("");
+
+// matrix
+const cats = [...new Set(A.map(a => a.category))];
+$("#matrix").innerHTML = `<tr><th>Category</th>${VERDICTS.map(v=>`<th>${VLABEL[v]}</th>`).join("")}<th>Self-serve</th></tr>` +
+  cats.map(c => {
+    const row = P.verdict_by_cat[c]||{}, ac = P.access_by_cat[c]||{}, tot = Object.values(row).reduce((x,y)=>x+y,0);
+    const ss = (ac["self-serve-free"]||0)+(ac["self-serve-trial"]||0);
+    return `<tr><td><a href="#findings" data-cat="${esc(c)}">${esc(c)}</a></td>${VERDICTS.map(v => {
+      const k=row[v]||0; return `<td><span class="cell ${k? "v-"+v:""}" style="opacity:${k?0.35+0.65*k/Math.max(1,tot):0.35}">${k}</span></td>`}).join("")}<td>${ss}/${tot}</td></tr>`;
+  }).join("");
+document.querySelectorAll("[data-cat]").forEach(a => a.onclick = () => { $("#fcat").value = a.dataset.cat; render(); });
+
+function bars(el, pairs, total){
+  const max = Math.max(1, ...pairs.map(p=>p[1]));
+  $(el).innerHTML = pairs.map(([k,v]) => `<div class="bar"><span>${esc(k||"unknown")}</span><span class="t"><span class="f" style="width:${100*v/max}%"></span></span><span>${v}</span></div>`).join("");
+}
+bars("#auth", P.auth); bars("#access", P.access); bars("#mcp", P.mcp);
+bars("#blockers", P.blockers.slice(0,7));
+
+// verification
+const au = D.auto;
+$("#a1").textContent = pct(au.round1_pass, au.total); $("#a2").textContent = pct(au.final_pass, au.total);
+$("#adesc").textContent = `${au.total} field checks (4 fields × apps). Round 1 = first pass; arrow = after re-research. ${au.changed} answers were changed by the loop.`;
+$("#fixes").innerHTML = "<tr><th>App</th><th>Field</th><th>Change</th></tr>" + au.fixes.filter(f=>{const [a,b]=f.fix.split(" -> ");return a!==b}).map(f => `<tr><td>${esc(f.app)}</td><td>${f.field}</td><td><code>${esc(f.fix)}</code></td></tr>`).join("");
+const H = D.human;
+if (H) {
+  $("#h1").textContent = pct(H.overall.pass1*100, 100); $("#h2").textContent = pct(H.overall.pass2*100, 100);
+  $("#hdesc").textContent = `${H.n_apps} randomly sampled apps (2 per category), ${H.n_checks} field checks against live docs. First number = raw pass 1, second = after the verification loop.`;
+  $("#fieldacc").innerHTML = "<tr><th>Field</th><th>Pass 1</th><th>After loop</th></tr>" + Object.entries(H.fields).map(([f,v]) => `<tr><td>${f}</td><td>${pct(v.pass1*100,100)}</td><td><b>${pct(v.pass2*100,100)}</b></td></tr>`).join("");
+  $("#misses").innerHTML = "<tr><th>App</th><th>Field</th><th>Agent said</th><th>Docs say</th><th>Why it missed</th></tr>" + H.misses.map(m => `<tr><td>${esc(m.app)}</td><td>${m.field}</td><td>${esc(m.agent)}</td><td>${esc(m.truth)}</td><td>${esc(m.note)}</td></tr>`).join("");
+} else { $("#h1").textContent = "–"; $("#h2").textContent = "–"; $("#hdesc").textContent = "Human check pending."; }
+
+const flagged = A.filter(a => (a.needs_human||[]).length || (a.human_fixes||[]).length);
+$("#humanlist").innerHTML = [
+  `Accuracy ground truth: ${H ? H.n_apps : "~20"} sampled apps checked by hand against live docs.`,
+  `${flagged.length} apps where the loop couldn't settle a field, or a human overrode it: ${flagged.map(a=>esc(a.app)).join(", ") || "none"}.`,
+  "Infrastructure: Composio's built-in search toolkit was retired mid-build (HTTP 410), so the Tavily key was connected inside Composio and search moved to TAVILY_SEARCH.",
+].map(x=>`<li>${x}</li>`).join("");
+
+// table
+cats.forEach(c => $("#fcat").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`));
+VERDICTS.forEach(v => $("#fver").insertAdjacentHTML("beforeend", `<option value="${v}">${VLABEL[v]}</option>`));
+const open = new Set();
+function fieldMark(a, f){ return (a.needs_human||[]).includes(f) ? ' <span title="needed human">⚑</span>' : ""; }
+function render(){
+  const q = $("#q").value.toLowerCase(), c = $("#fcat").value, v = $("#fver").value;
+  const rows = A.filter(a => (!c||a.category===c) && (!v||a.verdict===v) && (!q || JSON.stringify([a.app,a.one_liner,a.auth_methods,a.blocker,a.access]).toLowerCase().includes(q)));
+  $("#tbl").innerHTML = `<tr><th>#</th><th>App</th><th>Auth</th><th>Access</th><th>API</th><th>MCP</th><th>Verdict</th><th>Blocker</th></tr>` + rows.map(a => {
+    const src = Object.fromEntries((a.sources||[]).map(s=>[s.id,s.url]));
+    const det = open.has(a.id) ? `<tr class="detail"><td></td><td colspan="7"><div>${esc(a.one_liner)} ${a.access_notes? "· <b>Access:</b> "+esc(a.access_notes):""}</div>${
+      Object.entries(a.evidence||{}).map(([f,e]) => e&&e.quote ? `<div><b>${f}</b>: <span class="q">“${esc(e.quote)}”</span> <a href="${esc(src[e.source]||"#")}" target="_blank" rel="noopener">source</a></div>` : `<div><b>${f}</b>: <span class="muted">no citation</span></div>`).join("")}${
+      (a.human_fixes||[]).map(h=>`<div>👤 human corrected <b>${h.field}</b>: ${esc(JSON.stringify(h.from))} → ${esc(JSON.stringify(h.to))}</div>`).join("")}${
+      a.mcp_url? `<div><b>MCP:</b> <a href="${esc(a.mcp_url)}" target="_blank" rel="noopener">${esc(a.mcp_url)}</a></div>`:""}</td></tr>` : "";
+    return `<tr class="row" data-id="${a.id}"><td class="muted">${a.id}</td><td><b>${esc(a.app)}</b><div class="muted" style="font-size:12px">${esc(a.category)}</div></td>
+      <td>${(a.auth_methods||[]).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}${fieldMark(a,"auth_methods")}</td>
+      <td>${esc(a.access)}${fieldMark(a,"access")}</td><td>${esc(a.api_type)}<div class="muted" style="font-size:12px">${esc(a.api_breadth)}</div></td>
+      <td>${esc(a.mcp)}${fieldMark(a,"mcp")}</td><td><span class="pill v-${a.verdict}">${VLABEL[a.verdict]||esc(a.verdict)}</span></td><td>${esc(a.blocker)}</td></tr>` + det;
+  }).join("");
+  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => { const id=+tr.dataset.id; open.has(id)?open.delete(id):open.add(id); render(); });
+}
+["#q","#fcat","#fver"].forEach(s => $(s).addEventListener("input", render));
+render();
+</script>
+</body>
+</html>
