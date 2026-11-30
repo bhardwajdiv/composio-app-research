@@ -120,7 +120,7 @@ pre{background:var(--chip);border-radius:8px;padding:12px;overflow-x:auto}
       <div class="step"><span class="tag">2 · Read</span><b>Fetch pages</b>Up to 7 pages per app, cached to disk so every answer is reproducible.</div>
       <div class="step"><span class="tag">3 · Extract</span><b>LLM fills the schema</b>From the sources only, and every checked field must cite a <em>verbatim quote</em> + source id.</div>
       <div class="step"><span class="tag">4 · Verify</span><b>Check & re-research</b>Quote really on the page? Skeptic LLM agrees? Cross-field rules hold? If not, a targeted search and retry, up to 2 rounds.</div>
-      <div class="step human"><span class="tag">5 · Human</span><b>Sample + flagged</b>2 random apps per category plus everything the loop couldn't settle, checked by hand against live docs.</div>
+      <div class="step human"><span class="tag">5 · Human</span><b>Random sample</b>2 random apps per category (20 apps, 100 fields), checked by hand against live docs. Apps the loop couldn't settle are flagged ⚑ in the table, not yet hand-checked.</div>
     </div>
     <div class="panel" style="margin-top:12px">
       <h3>Where a human was needed</h3>
@@ -166,12 +166,12 @@ $("#kpis").innerHTML = VERDICTS.map(v => `<div class="panel kpi"><div class="v">
   + `<div class="panel kpi"><div class="v">${(Object.fromEntries(P.mcp).official||0)}</div><div class="l">already ship an official MCP</div></div>`;
 
 // headlines: hand-written (data/headlines.json) if present, else generated from the data
-const top = P.primary_auth[0] || ["?",0];
+const topAuth = P.primary_auth[0] || ["?",0];
 const acc = Object.fromEntries(P.access);
 const selfServe = (acc["self-serve-free"]||0)+(acc["self-serve-trial"]||0);
 const heads = D.headlines || [
   `<b>${vc["build-now"]||0} of ${n}</b> apps can be built as toolkits today with self-serve credentials; ${vc["needs-outreach"]||0} need a partnership or sales conversation.`,
-  `<b>${esc(top[0])}</b> is the dominant auth (${pct(top[1],n)} of apps use it as their primary method).`,
+  `<b>${esc(topAuth[0])}</b> is the dominant auth (${pct(topAuth[1],n)} of apps use it as their primary method).`,
   `<b>${pct(selfServe,n)}</b> of apps let a developer get credentials alone (free or trial); the rest sit behind a paid plan, an approval process, or a sales gate.`,
   `Most common blocker: <b>${esc((P.blockers[0]||["none"])[0])}</b>.`,
 ];
@@ -211,7 +211,7 @@ if (H) {
 const flagged = A.filter(a => (a.needs_human||[]).length || (a.human_fixes||[]).length);
 $("#humanlist").innerHTML = [
   `Accuracy ground truth: ${H ? H.n_apps : "~20"} sampled apps checked by hand against live docs.`,
-  `${flagged.length} apps where the loop couldn't settle a field, or a human overrode it: ${flagged.map(a=>esc(a.app)).join(", ") || "none"}.`,
+  `${flagged.length} apps flagged: either the loop couldn't settle a field (not hand-checked yet) or the human check changed an answer: ${flagged.map(a=>esc(a.app)).join(", ") || "none"}.`,
   "Infrastructure: Composio's built-in search toolkit was retired mid-build (HTTP 410), so the Tavily key was connected inside Composio and search moved to TAVILY_SEARCH.",
 ].map(x=>`<li>${x}</li>`).join("");
 

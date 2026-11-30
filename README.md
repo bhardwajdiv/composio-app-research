@@ -29,7 +29,7 @@ apps.csv ─► research.py ─► data/pass1.json ─► verify.py ─► data/
    - *Consistency rules*: for example, `build-now` together with `partner-gated` is a contradiction, and so is "official MCP" with no URL.
 
    Failed fields get a field-specific search and are re-extracted, up to 2 rounds. Fields that still fail are marked `needs_human`. Every step is logged in `verify_log`.
-5. **Human check** (`agent/human_check.py`): takes 2 random apps per category (fixed seed) plus every flagged app. A person checks them against live docs. `score` reports pass-1 vs after-loop accuracy, using only the random rows so the estimate is unbiased. `apply` writes the corrections into `final.json`.
+5. **Human check** (`agent/human_check.py`): takes 2 random apps per category (fixed seed); `flagged` builds a second sheet of every app the loop couldn't settle. A person checks them against live docs (this submission: the 20-app random sample only). `score` reports pass-1 vs after-loop accuracy, using only the random rows so the estimate is unbiased. `apply` writes the corrections into `final.json`.
 6. **Page** (`agent/build_page.py`): computes the patterns and writes `docs/index.html`, `results.json` and `results.csv`.
 
 ## Run it
@@ -81,7 +81,7 @@ A person checked **20 random apps** (2 per category, fixed seed; 100 field check
 ## Where a human was needed
 
 - Ground truth for the accuracy sample: 20 apps checked against live docs (above).
-- Apps the loop couldn't settle (`needs_human`).
+- Apps the loop couldn't settle are marked `needs_human` (⚑ on the page). Reviewing them (`human_check.py flagged`) is the next step. It was **not** done for this submission; only the random sample was hand-checked.
 - Infra: swapping the retired Composio search toolkit for Tavily-through-Composio, and working within the free LLM quotas.
 
 ## Known limitations
