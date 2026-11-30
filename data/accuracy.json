@@ -1,0 +1,268 @@
+{
+  "n_apps": 20,
+  "fields": {
+    "auth_methods": {
+      "pass1": 0.7,
+      "pass2": 0.55
+    },
+    "access": {
+      "pass1": 0.65,
+      "pass2": 0.65
+    },
+    "api_type": {
+      "pass1": 0.95,
+      "pass2": 0.9
+    },
+    "mcp": {
+      "pass1": 0.7,
+      "pass2": 0.65
+    },
+    "verdict": {
+      "pass1": 0.75,
+      "pass2": 0.75
+    }
+  },
+  "misses": [
+    {
+      "app": "Podio",
+      "field": "auth_methods",
+      "agent": "Bearer/personal token; OAuth2",
+      "truth": "OAuth2",
+      "note": "All 4 auth flows are OAuth2 (app-token flow too); no separate personal-token method. API free on free accounts. Official MCP (beta) at mcp.podio.com by Progress."
+    },
+    {
+      "app": "Zendesk",
+      "field": "auth_methods",
+      "agent": "API key; Basic; OAuth2",
+      "truth": "Basic; Bearer/personal token; OAuth2",
+      "note": "OAuth (Bearer) + deprecated API token via Basic. Free 14-day trial gives API access (sponsored account only for Marketplace partners). Official Zendesk MCP server via Zendesk Bridge (EAP, account URL /mcp); Swifteq's Marketplace MCP is third-party."
+    },
+    {
+      "app": "Plain",
+      "field": "auth_methods",
+      "agent": "API key; OAuth2; Other",
+      "truth": "API key; OAuth2",
+      "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+    },
+    {
+      "app": "Shopify",
+      "field": "auth_methods",
+      "agent": "API key; Bearer/personal token; HMAC/signed request; JWT/service account; OAuth2",
+      "truth": "Bearer/personal token; OAuth2",
+      "note": "OAuth (Dev Dashboard apps) or admin custom-app token, sent as X-Shopify-Access-Token. Free Partner account + dev stores. REST Admin API is legacy since Oct 2024; new public apps must use GraphQL (so REST+GraphQL, GraphQL-first). Official Shopify Dev MCP (@shopify/dev-mcp)."
+    },
+    {
+      "app": "fanbasis",
+      "field": "auth_methods",
+      "agent": "None",
+      "truth": "Other",
+      "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+    },
+    {
+      "app": "MrScraper",
+      "field": "auth_methods",
+      "agent": "API key; Bearer/personal token; OAuth2",
+      "truth": "API key",
+      "note": "Only an API token from the dashboard (Token Plan); no OAuth or second token type. No free plan: 7-day trial with 1,000 tokens, card required; Starter USD 19/mo. REST API reference. Official MCP server (docs + mrscraper-com GitHub)."
+    },
+    {
+      "app": "Paygent Connect",
+      "field": "auth_methods",
+      "agent": "API key; Basic; Bearer/personal token",
+      "truth": "",
+      "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+    },
+    {
+      "app": "Otter AI",
+      "field": "auth_methods",
+      "agent": "OAuth2",
+      "truth": "API key",
+      "note": "Public API uses an API key created in Integrations > Developer, sent as Bearer; OAuth is only for the MCP server (agent mixed them up). Public API only on Enterprise plan (contact account manager) = enterprise agreement. REST api.otter.ai/v1. Official Otter MCP Server (OAuth)."
+    },
+    {
+      "app": "YouTube Transcript",
+      "field": "auth_methods",
+      "agent": "Bearer/personal token",
+      "truth": "API key",
+      "note": "Dashboard API key sent as Bearer (docs call it an API key; same rule as Plain/Otter). New accounts get 100 free credits, no card mentioned. REST /api/v2. Official TranscriptAPI YouTube MCP (docs MCP Overview)."
+    },
+    {
+      "app": "Zendesk",
+      "field": "access",
+      "agent": "paid-plan",
+      "truth": "self-serve-trial",
+      "note": "OAuth (Bearer) + deprecated API token via Basic. Free 14-day trial gives API access (sponsored account only for Marketplace partners). Official Zendesk MCP server via Zendesk Bridge (EAP, account URL /mcp); Swifteq's Marketplace MCP is third-party."
+    },
+    {
+      "app": "Plain",
+      "field": "access",
+      "agent": "self-serve-free",
+      "truth": "self-serve-trial",
+      "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+    },
+    {
+      "app": "Twilio",
+      "field": "access",
+      "agent": "self-serve-free",
+      "truth": "self-serve-trial",
+      "note": "HTTP Basic with API key SID/secret or Account SID/Auth Token; IAM docs list OAuth Apps. Free trial, no card, expires after 30 days, restricted; then pay-as-you-go. Official Twilio Alpha MCP (twilio-labs/mcp). Verdict friction = same trial rule as Zendesk/Plain."
+    },
+    {
+      "app": "MrScraper",
+      "field": "access",
+      "agent": "self-serve-free",
+      "truth": "self-serve-trial",
+      "note": "Only an API token from the dashboard (Token Plan); no OAuth or second token type. No free plan: 7-day trial with 1,000 tokens, card required; Starter USD 19/mo. REST API reference. Official MCP server (docs + mrscraper-com GitHub)."
+    },
+    {
+      "app": "Waterfall.io",
+      "field": "access",
+      "agent": "paid-plan",
+      "truth": "partner-gated",
+      "note": "API key in x-api-key header. 'Contact the team for API access and pricing'; no public rate card; book-a-call only = partner-gated. REST (api.waterfall.io/v1). No Waterfall.io MCP; Workato 'Waterfall Lead Enrichment MCP' is unrelated (name collision)."
+    },
+    {
+      "app": "Plaid",
+      "field": "access",
+      "agent": "self-serve-free",
+      "truth": "approval-required",
+      "note": "client_id + secret (body or PLAID-CLIENT-ID/PLAID-SECRET headers). Sandbox free with test Items only; Production (real data) must be requested via Dashboard with app/company profile + security questionnaire = approval. JSON over HTTPS, OpenAPI REST. Plaid has 2 official MCP servers (hosted Dashboard MCP needs Production approval; local AI coding toolkit MCP)."
+    },
+    {
+      "app": "Paygent Connect",
+      "field": "access",
+      "agent": "self-serve-free",
+      "truth": "no-public-api",
+      "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+    },
+    {
+      "app": "fanbasis",
+      "field": "api_type",
+      "agent": "None",
+      "truth": "SDK/CLI only",
+      "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+    },
+    {
+      "app": "Paygent Connect",
+      "field": "api_type",
+      "agent": "REST",
+      "truth": "None",
+      "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+    },
+    {
+      "app": "Plain",
+      "field": "mcp",
+      "agent": "none",
+      "truth": "official",
+      "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+    },
+    {
+      "app": "Aircall",
+      "field": "mcp",
+      "agent": "official",
+      "truth": "community",
+      "note": "Basic (API ID + token) and OAuth (OAuth needs approved tech partner). Full API access only from Professional plan; free trial exists. No Aircall-built MCP server (their MCP page is Aircall as MCP client); community servers exist (open-source @allo/aircall-mcp-server, StackOne, Zapier, Composio toolkit)."
+    },
+    {
+      "app": "fanbasis",
+      "field": "mcp",
+      "agent": "none",
+      "truth": "official",
+      "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+    },
+    {
+      "app": "Waterfall.io",
+      "field": "mcp",
+      "agent": "official",
+      "truth": "none",
+      "note": "API key in x-api-key header. 'Contact the team for API access and pricing'; no public rate card; book-a-call only = partner-gated. REST (api.waterfall.io/v1). No Waterfall.io MCP; Workato 'Waterfall Lead Enrichment MCP' is unrelated (name collision)."
+    },
+    {
+      "app": "GitHub",
+      "field": "mcp",
+      "agent": "community",
+      "truth": "official",
+      "note": "PAT (Bearer), GitHub App (JWT/installation tokens), OAuth app; Basic only for some app endpoints. Free account. REST + GraphQL. MCP is OFFICIAL: github/github-mcp-server ('GitHub's official MCP Server', hosted at api.githubcopilot.com/mcp); agent cited the community modelcontextprotocol/servers list instead."
+    },
+    {
+      "app": "Paygent Connect",
+      "field": "mcp",
+      "agent": "official",
+      "truth": "none",
+      "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+    },
+    {
+      "app": "YouTube Transcript",
+      "field": "mcp",
+      "agent": "community",
+      "truth": "official",
+      "note": "Dashboard API key sent as Bearer (docs call it an API key; same rule as Plain/Otter). New accounts get 100 free credits, no card mentioned. REST /api/v2. Official TranscriptAPI YouTube MCP (docs MCP Overview)."
+    },
+    {
+      "app": "Plain",
+      "field": "verdict",
+      "agent": "build-now",
+      "truth": "build-with-friction",
+      "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+    },
+    {
+      "app": "Twilio",
+      "field": "verdict",
+      "agent": "build-now",
+      "truth": "build-with-friction",
+      "note": "HTTP Basic with API key SID/secret or Account SID/Auth Token; IAM docs list OAuth Apps. Free trial, no card, expires after 30 days, restricted; then pay-as-you-go. Official Twilio Alpha MCP (twilio-labs/mcp). Verdict friction = same trial rule as Zendesk/Plain."
+    },
+    {
+      "app": "fanbasis",
+      "field": "verdict",
+      "agent": "not-buildable",
+      "truth": "needs-outreach",
+      "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+    },
+    {
+      "app": "MrScraper",
+      "field": "verdict",
+      "agent": "build-now",
+      "truth": "build-with-friction",
+      "note": "Only an API token from the dashboard (Token Plan); no OAuth or second token type. No free plan: 7-day trial with 1,000 tokens, card required; Starter USD 19/mo. REST API reference. Official MCP server (docs + mrscraper-com GitHub)."
+    },
+    {
+      "app": "Plaid",
+      "field": "verdict",
+      "agent": "build-now",
+      "truth": "build-with-friction",
+      "note": "client_id + secret (body or PLAID-CLIENT-ID/PLAID-SECRET headers). Sandbox free with test Items only; Production (real data) must be requested via Dashboard with app/company profile + security questionnaire = approval. JSON over HTTPS, OpenAPI REST. Plaid has 2 official MCP servers (hosted Dashboard MCP needs Production approval; local AI coding toolkit MCP)."
+    }
+  ],
+  "fixed_by_loop": [
+    {
+      "app": "fanbasis",
+      "field": "access",
+      "pass1": "no-public-api",
+      "final": "approval-required"
+    },
+    {
+      "app": "Zendesk",
+      "field": "mcp",
+      "pass1": "none",
+      "final": "official"
+    },
+    {
+      "app": "Harvest",
+      "field": "mcp",
+      "pass1": "none",
+      "final": "official"
+    },
+    {
+      "app": "Plaid",
+      "field": "mcp",
+      "pass1": "none",
+      "final": "official"
+    }
+  ],
+  "overall": {
+    "pass1": 0.75,
+    "pass2": 0.7
+  },
+  "n_checks": 100
+}

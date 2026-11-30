@@ -1,0 +1,7 @@
+[
+  "<b>61 of 100</b> apps can be built as toolkits today with self-serve credentials. 31 more are buildable with friction (paid plan, approval or trial), 5 need a partnership or sales conversation, and 3 have no usable API.",
+  "<b>OAuth2</b> is the primary auth for 62% of apps and API keys for 25%. A toolkit platform that does OAuth2 and API keys well covers almost everything here.",
+  "<b>68%</b> of apps let a developer get credentials alone (58 free, 10 trial). The biggest gate is a <b>paid plan</b> (21 apps), then <b>app review or approval</b> (8). Only 2 are true sales gates.",
+  "<b>75</b> apps already ship an official MCP server. That is a sign the vendor wants agent traffic, and it makes these the easiest partnership conversations.",
+  "<b>Verification changed the story:</b> a human checked 20 random apps (100 fields) against live docs. The agent was <b>75%</b> right on its first pass but <b>70%</b> after its own re-research loop, which fixed 4 answers and broke 9 (fooled by look-alike company names, and padding auth lists). Its most common misses were calling <b>trial-only</b> products free and <b>missing official MCP servers</b>. Treat the access and MCP columns as directional."
+]

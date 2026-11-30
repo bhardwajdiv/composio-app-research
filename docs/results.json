@@ -78,8 +78,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 2,
@@ -164,8 +164,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 3,
@@ -250,8 +250,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": []
   },
   {
    "id": 4,
@@ -352,8 +352,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 5,
@@ -482,8 +482,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 6,
@@ -491,8 +491,7 @@
    "category": "CRM and Sales",
    "one_liner": "A customizable work management platform to streamline collaboration, workflows, and business solutions.",
    "auth_methods": [
-    "OAuth2",
-    "Bearer/personal token"
+    "OAuth2"
    ],
    "access": "self-serve-free",
    "access_notes": "Free to use for both paid and free Podio accounts with base rate limits.",
@@ -552,8 +551,19 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "OAuth2",
+      "Bearer/personal token"
+     ],
+     "to": [
+      "OAuth2"
+     ]
+    }
+   ]
   },
   {
    "id": 7,
@@ -621,8 +631,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 8,
@@ -751,8 +761,8 @@
     "api_type",
     "mcp"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 9,
@@ -837,8 +847,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 10,
@@ -953,8 +963,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 11,
@@ -962,11 +972,11 @@
    "category": "Support and Helpdesk",
    "one_liner": "A cloud-based customer service platform for managing customer support, engagement, and relationships.",
    "auth_methods": [
-    "OAuth2",
     "Basic",
-    "API key"
+    "Bearer/personal token",
+    "OAuth2"
    ],
-   "access": "paid-plan",
+   "access": "self-serve-trial",
    "access_notes": "Requires a Zendesk Suite plan; trial accounts allow API access for testing purposes.",
    "api_type": "REST",
    "api_breadth": "broad",
@@ -1056,8 +1066,27 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "OAuth2",
+      "Basic",
+      "API key"
+     ],
+     "to": [
+      "Basic",
+      "Bearer/personal token",
+      "OAuth2"
+     ]
+    },
+    {
+     "field": "access",
+     "from": "paid-plan",
+     "to": "self-serve-trial"
+    }
+   ]
   },
   {
    "id": 12,
@@ -1174,8 +1203,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 13,
@@ -1294,8 +1323,8 @@
    "needs_human": [
     "auth_methods"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 14,
@@ -1416,8 +1445,8 @@
     "api_type",
     "mcp"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 15,
@@ -1509,8 +1538,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 16,
@@ -1642,8 +1671,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 17,
@@ -1652,16 +1681,15 @@
    "one_liner": "API-first customer support platform and agentic infrastructure for B2B SaaS teams.",
    "auth_methods": [
     "API key",
-    "OAuth2",
-    "Other"
+    "OAuth2"
    ],
-   "access": "self-serve-free",
+   "access": "self-serve-trial",
    "access_notes": "Free tier, no form to fill in; API keys can be created directly from settings.",
    "api_type": "GraphQL",
    "api_breadth": "broad",
-   "mcp": "none",
+   "mcp": "official",
    "mcp_url": "https://mcp.plain.com/mcp",
-   "verdict": "build-now",
+   "verdict": "build-with-friction",
    "blocker": null,
    "confidence": "high",
    "evidence": {
@@ -1736,11 +1764,37 @@
      "url": "https://mcpservers.org/"
     }
    ],
-   "needs_human": [
-    "mcp"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "API key",
+      "OAuth2",
+      "Other"
+     ],
+     "to": [
+      "API key",
+      "OAuth2"
+     ]
+    },
+    {
+     "field": "access",
+     "from": "self-serve-free",
+     "to": "self-serve-trial"
+    },
+    {
+     "field": "mcp",
+     "from": "none",
+     "to": "official"
+    },
+    {
+     "field": "verdict",
+     "from": "build-now",
+     "to": "build-with-friction"
+    }
+   ]
   },
   {
    "id": 18,
@@ -1858,8 +1912,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 19,
@@ -1997,8 +2051,8 @@
     "api_type",
     "mcp"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 20,
@@ -2114,8 +2168,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 21,
@@ -2210,8 +2264,8 @@
    "needs_human": [
     "api_type"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 22,
@@ -2223,13 +2277,13 @@
     "API key",
     "Basic"
    ],
-   "access": "self-serve-free",
+   "access": "self-serve-trial",
    "access_notes": "Sign up for a free trial—no credit card required.",
    "api_type": "REST",
    "api_breadth": "broad",
    "mcp": "official",
    "mcp_url": "https://github.com/twilio-labs/mcp",
-   "verdict": "build-now",
+   "verdict": "build-with-friction",
    "blocker": null,
    "confidence": "high",
    "evidence": {
@@ -2329,8 +2383,19 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "access",
+     "from": "self-serve-free",
+     "to": "self-serve-trial"
+    },
+    {
+     "field": "verdict",
+     "from": "build-now",
+     "to": "build-with-friction"
+    }
+   ]
   },
   {
    "id": 23,
@@ -2422,8 +2487,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 24,
@@ -2480,8 +2545,8 @@
     "api_type",
     "mcp"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 25,
@@ -2565,8 +2630,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 26,
@@ -2649,8 +2714,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 27,
@@ -2763,8 +2828,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 28,
@@ -2832,8 +2897,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 29,
@@ -2848,7 +2913,7 @@
    "access_notes": "Requires an Aircall subscription (Essentials plan starts at $30/user/month with a 3-user minimum).",
    "api_type": "REST",
    "api_breadth": "broad",
-   "mcp": "official",
+   "mcp": "community",
    "mcp_url": "https://mcp.aircall.io/mcp",
    "verdict": "build-with-friction",
    "blocker": "Requires a paid subscription plan and API keys generated from dashboard.",
@@ -2945,11 +3010,15 @@
      "url": "https://tekpon.com/software/aircall/pricing/"
     }
    ],
-   "needs_human": [
-    "access"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "mcp",
+     "from": "official",
+     "to": "community"
+    }
+   ]
   },
   {
    "id": 30,
@@ -3020,8 +3089,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 31,
@@ -3109,8 +3178,8 @@
     "api_type",
     "mcp"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 32,
@@ -3211,8 +3280,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": []
   },
   {
    "id": 33,
@@ -3344,8 +3413,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 34,
@@ -3476,8 +3545,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 35,
@@ -3596,8 +3665,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 36,
@@ -3697,11 +3766,9 @@
      "url": "https://developers.klaviyo.com/en/reference"
     }
    ],
-   "needs_human": [
-    "access"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": []
   },
   {
    "id": 37,
@@ -3801,8 +3868,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 38,
@@ -3887,8 +3954,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 39,
@@ -3988,8 +4055,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 40,
@@ -4059,8 +4126,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 41,
@@ -4068,11 +4135,8 @@
    "category": "Ecommerce",
    "one_liner": "Platform for building ecommerce apps, storefronts, and agentic shopping experiences.",
    "auth_methods": [
-    "OAuth2",
-    "API key",
     "Bearer/personal token",
-    "JWT/service account",
-    "HMAC/signed request"
+    "OAuth2"
    ],
    "access": "self-serve-free",
    "access_notes": "Developers can create custom apps in the Dev Dashboard to generate access tokens without a paid plan.",
@@ -4195,11 +4259,24 @@
      "url": "https://shopify.dev/docs/apps/build/authentication-authorization"
     }
    ],
-   "needs_human": [
-    "access"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "OAuth2",
+      "API key",
+      "Bearer/personal token",
+      "JWT/service account",
+      "HMAC/signed request"
+     ],
+     "to": [
+      "Bearer/personal token",
+      "OAuth2"
+     ]
+    }
+   ]
   },
   {
    "id": 42,
@@ -4298,8 +4375,8 @@
    "needs_human": [
     "mcp"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 43,
@@ -4401,8 +4478,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 44,
@@ -4515,8 +4592,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 45,
@@ -4603,8 +4680,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 46,
@@ -4673,8 +4750,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 47,
@@ -4760,8 +4837,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 48,
@@ -4856,8 +4933,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 49,
@@ -4954,8 +5031,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 50,
@@ -4963,15 +5040,15 @@
    "category": "Ecommerce",
    "one_liner": "All-in-one platform for creators and entrepreneurs to create, sell, and manage digital products.",
    "auth_methods": [
-    "None"
+    "Other"
    ],
    "access": "approval-required",
    "access_notes": "No documented public API found for FanBasis/Commas.",
-   "api_type": "None",
+   "api_type": "SDK/CLI only",
    "api_breadth": "none",
-   "mcp": "none",
+   "mcp": "official",
    "mcp_url": null,
-   "verdict": "not-buildable",
+   "verdict": "needs-outreach",
    "blocker": "No public API or developer documentation is available.",
    "confidence": "high",
    "evidence": {
@@ -5102,14 +5179,34 @@
      "url": "https://www.explainx.ai/mcp-servers/slack-mcp-server-official"
     }
    ],
-   "needs_human": [
-    "auth_methods",
-    "access",
-    "api_type",
-    "mcp"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "None"
+     ],
+     "to": [
+      "Other"
+     ]
+    },
+    {
+     "field": "api_type",
+     "from": "None",
+     "to": "SDK/CLI only"
+    },
+    {
+     "field": "mcp",
+     "from": "none",
+     "to": "official"
+    },
+    {
+     "field": "verdict",
+     "from": "not-buildable",
+     "to": "needs-outreach"
+    }
+   ]
   },
   {
    "id": 51,
@@ -5193,8 +5290,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 52,
@@ -5263,8 +5360,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 53,
@@ -5381,8 +5478,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 54,
@@ -5390,17 +5487,15 @@
    "category": "Data, SEO and Scraping",
    "one_liner": "All-in-one web scraping and data extraction platform with AI scrapers and workflows.",
    "auth_methods": [
-    "API key",
-    "Bearer/personal token",
-    "OAuth2"
+    "API key"
    ],
-   "access": "self-serve-free",
+   "access": "self-serve-trial",
    "access_notes": "Free tier, no form to fill in to get an API key.",
    "api_type": "REST",
    "api_breadth": "moderate",
    "mcp": "official",
    "mcp_url": "https://mcp.mrscraper.com/mcp",
-   "verdict": "build-now",
+   "verdict": "build-with-friction",
    "blocker": null,
    "confidence": "high",
    "evidence": {
@@ -5499,11 +5594,31 @@
      "url": "https://www.verslay.com/connection-guides/mrscraper"
     }
    ],
-   "needs_human": [
-    "auth_methods"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "API key",
+      "Bearer/personal token",
+      "OAuth2"
+     ],
+     "to": [
+      "API key"
+     ]
+    },
+    {
+     "field": "access",
+     "from": "self-serve-free",
+     "to": "self-serve-trial"
+    },
+    {
+     "field": "verdict",
+     "from": "build-now",
+     "to": "build-with-friction"
+    }
+   ]
   },
   {
    "id": 55,
@@ -5623,8 +5738,8 @@
     "auth_methods",
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 56,
@@ -5741,8 +5856,8 @@
    "needs_human": [
     "auth_methods"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 57,
@@ -5810,8 +5925,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 58,
@@ -5930,8 +6045,8 @@
     "auth_methods",
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 59,
@@ -5941,11 +6056,11 @@
    "auth_methods": [
     "API key"
    ],
-   "access": "paid-plan",
+   "access": "partner-gated",
    "access_notes": "Contact the team for API access and pricing.",
    "api_type": "REST",
    "api_breadth": "broad",
-   "mcp": "official",
+   "mcp": "none",
    "mcp_url": "https://api.pipe0.com/v1/mcp",
    "verdict": "needs-outreach",
    "blocker": "Requires contacting the team for API access and pricing.",
@@ -6030,11 +6145,20 @@
      "url": "https://github.com/ever-works/awesome-mcp-servers/blob/master/details/fullenrich-mcp-server.md"
     }
    ],
-   "needs_human": [
-    "mcp"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "access",
+     "from": "paid-plan",
+     "to": "partner-gated"
+    },
+    {
+     "field": "mcp",
+     "from": "official",
+     "to": "none"
+    }
+   ]
   },
   {
    "id": 60,
@@ -6166,8 +6290,8 @@
    "needs_human": [
     "api_type"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 61,
@@ -6183,7 +6307,7 @@
    "access_notes": "Free tier available with unlimited public/private repositories and API access.",
    "api_type": "REST+GraphQL",
    "api_breadth": "broad",
-   "mcp": "community",
+   "mcp": "official",
    "mcp_url": "https://github.com/modelcontextprotocol/servers",
    "verdict": "build-now",
    "blocker": null,
@@ -6237,8 +6361,14 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "mcp",
+     "from": "community",
+     "to": "official"
+    }
+   ]
   },
   {
    "id": 62,
@@ -6306,8 +6436,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": []
   },
   {
    "id": 63,
@@ -6376,8 +6506,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 64,
@@ -6462,8 +6592,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 65,
@@ -6552,8 +6682,8 @@
    "needs_human": [
     "auth_methods"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 66,
@@ -6623,8 +6753,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 67,
@@ -6710,8 +6840,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 68,
@@ -6846,8 +6976,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 69,
@@ -6933,8 +7063,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 70,
@@ -7027,8 +7157,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 71,
@@ -7113,8 +7243,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 72,
@@ -7183,8 +7313,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 73,
@@ -7301,8 +7431,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 74,
@@ -7385,8 +7515,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 75,
@@ -7503,8 +7633,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 76,
@@ -7593,8 +7723,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 77,
@@ -7663,8 +7793,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": []
   },
   {
    "id": 78,
@@ -7749,8 +7879,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 79,
@@ -7853,8 +7983,8 @@
    "needs_human": [
     "auth_methods"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 80,
@@ -7987,8 +8117,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": []
   },
   {
    "id": 81,
@@ -8090,8 +8220,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 82,
@@ -8101,13 +8231,13 @@
    "auth_methods": [
     "API key"
    ],
-   "access": "self-serve-free",
+   "access": "approval-required",
    "access_notes": "Sandbox environment is free and available immediately after signup. Free trial and pay-as-you-go tiers are also available.",
    "api_type": "REST",
    "api_breadth": "broad",
    "mcp": "official",
    "mcp_url": "https://api.dashboard.plaid.com/mcp/",
-   "verdict": "build-now",
+   "verdict": "build-with-friction",
    "blocker": null,
    "confidence": "high",
    "evidence": {
@@ -8191,8 +8321,19 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "access",
+     "from": "self-serve-free",
+     "to": "approval-required"
+    },
+    {
+     "field": "verdict",
+     "from": "build-now",
+     "to": "build-with-friction"
+    }
+   ]
   },
   {
    "id": 83,
@@ -8257,8 +8398,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 84,
@@ -8266,15 +8407,13 @@
    "category": "Finance and Fintech",
    "one_liner": "Payment gateway and processing services provider offering developer tools and APIs.",
    "auth_methods": [
-    "API key",
-    "Basic",
-    "Bearer/personal token"
+    ""
    ],
-   "access": "self-serve-free",
+   "access": "no-public-api",
    "access_notes": null,
-   "api_type": "REST",
+   "api_type": "None",
    "api_breadth": "none",
-   "mcp": "official",
+   "mcp": "none",
    "mcp_url": "https://paygenthq.ai/mcp",
    "verdict": "not-buildable",
    "blocker": "No documented public API found for Paygent Connect.",
@@ -8437,12 +8576,36 @@
      "url": "https://docs.payaconnect.com/developers"
     }
    ],
-   "needs_human": [
-    "auth_methods",
-    "access"
-   ],
-   "human_checked": null,
-   "human_fixes": null
+   "needs_human": [],
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "API key",
+      "Basic",
+      "Bearer/personal token"
+     ],
+     "to": [
+      ""
+     ]
+    },
+    {
+     "field": "access",
+     "from": "self-serve-free",
+     "to": "no-public-api"
+    },
+    {
+     "field": "api_type",
+     "from": "REST",
+     "to": "None"
+    },
+    {
+     "field": "mcp",
+     "from": "official",
+     "to": "none"
+    }
+   ]
   },
   {
    "id": 85,
@@ -8602,8 +8765,8 @@
     "api_type",
     "mcp"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 86,
@@ -8687,8 +8850,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 87,
@@ -8764,8 +8927,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 88,
@@ -8861,8 +9024,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 89,
@@ -8980,8 +9143,8 @@
    "needs_human": [
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 90,
@@ -9089,8 +9252,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 91,
@@ -9171,8 +9334,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 92,
@@ -9180,7 +9343,7 @@
    "category": "AI, Research and Media-native",
    "one_liner": "An AI-powered notetaker and meeting assistant that records, transcribes, and summarizes meetings.",
    "auth_methods": [
-    "OAuth2"
+    "API key"
    ],
    "access": "partner-gated",
    "access_notes": "Needs Enterprise workspace or contact sales for API access.",
@@ -9240,8 +9403,18 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "OAuth2"
+     ],
+     "to": [
+      "API key"
+     ]
+    }
+   ]
   },
   {
    "id": 93,
@@ -9406,8 +9579,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 94,
@@ -9507,8 +9680,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 95,
@@ -9610,8 +9783,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 96,
@@ -9707,8 +9880,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 97,
@@ -9841,8 +10014,8 @@
     "auth_methods",
     "access"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 98,
@@ -9910,8 +10083,8 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   },
   {
    "id": 99,
@@ -9919,13 +10092,13 @@
    "category": "AI, Research and Media-native",
    "one_liner": "YouTube transcript API with search, channels, and playlists via REST and MCP.",
    "auth_methods": [
-    "Bearer/personal token"
+    "API key"
    ],
    "access": "self-serve-free",
    "access_notes": "Free tier offers 20 credits once, no card required, allowing immediate evaluation.",
    "api_type": "REST",
    "api_breadth": "broad",
-   "mcp": "community",
+   "mcp": "official",
    "mcp_url": null,
    "verdict": "build-now",
    "blocker": null,
@@ -9995,8 +10168,23 @@
     }
    ],
    "needs_human": [],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": true,
+   "human_fixes": [
+    {
+     "field": "auth_methods",
+     "from": [
+      "Bearer/personal token"
+     ],
+     "to": [
+      "API key"
+     ]
+    },
+    {
+     "field": "mcp",
+     "from": "community",
+     "to": "official"
+    }
+   ]
   },
   {
    "id": 100,
@@ -10099,8 +10287,8 @@
    "needs_human": [
     "auth_methods"
    ],
-   "human_checked": null,
-   "human_fixes": null
+   "human_checked": false,
+   "human_fixes": []
   }
  ],
  "patterns": {
@@ -10108,64 +10296,76 @@
   "auth": [
    [
     "OAuth2",
-    64
+    62
    ],
    [
     "Bearer/personal token",
-    52
+    49
    ],
    [
     "API key",
-    45
+    44
    ],
    [
     "Basic",
-    15
+    14
    ],
    [
     "JWT/service account",
-    8
+    7
    ],
    [
     "HMAC/signed request",
-    6
+    5
    ],
    [
     "None",
-    3
+    2
+   ],
+   [
+    "OAuth1.0a",
+    1
    ],
    [
     "Other",
     1
    ],
    [
-    "OAuth1.0a",
+    "",
     1
    ]
   ],
   "primary_auth": [
    [
     "OAuth2",
-    64
+    62
    ],
    [
     "API key",
-    23
+    25
    ],
    [
     "Bearer/personal token",
-    6
-   ],
-   [
-    "None",
-    3
+    5
    ],
    [
     "Basic",
     2
    ],
    [
+    "None",
+    2
+   ],
+   [
     "OAuth1.0a",
+    1
+   ],
+   [
+    "Other",
+    1
+   ],
+   [
+    "",
     1
    ],
    [
@@ -10176,51 +10376,55 @@
   "access": [
    [
     "self-serve-free",
-    63
+    58
    ],
    [
     "paid-plan",
-    23
-   ],
-   [
-    "approval-required",
-    7
+    21
    ],
    [
     "self-serve-trial",
-    6
+    10
+   ],
+   [
+    "approval-required",
+    8
    ],
    [
     "partner-gated",
+    2
+   ],
+   [
+    "no-public-api",
     1
    ]
   ],
   "verdict": [
    [
     "build-now",
-    65
+    61
    ],
    [
     "build-with-friction",
-    27
+    31
    ],
    [
     "needs-outreach",
-    4
+    5
    ],
    [
     "not-buildable",
-    4
+    3
    ]
   ],
   "mcp": [
    [
     "official",
-    74
+    75
    ],
    [
     "community",
-    24
+    23
    ],
    [
     "none",
@@ -10233,12 +10437,12 @@
     "build-now": 7
    },
    "Support and Helpdesk": {
-    "build-with-friction": 6,
-    "build-now": 4
+    "build-with-friction": 7,
+    "build-now": 3
    },
    "Communications and Messaging": {
-    "build-now": 9,
-    "build-with-friction": 1
+    "build-now": 8,
+    "build-with-friction": 2
    },
    "Marketing, Ads, Email and Social": {
     "build-with-friction": 6,
@@ -10247,12 +10451,11 @@
    "Ecommerce": {
     "build-now": 4,
     "build-with-friction": 4,
-    "needs-outreach": 1,
-    "not-buildable": 1
+    "needs-outreach": 2
    },
    "Data, SEO and Scraping": {
-    "build-with-friction": 2,
-    "build-now": 6,
+    "build-with-friction": 3,
+    "build-now": 5,
     "not-buildable": 1,
     "needs-outreach": 1
    },
@@ -10265,9 +10468,9 @@
     "build-with-friction": 1
    },
    "Finance and Fintech": {
-    "build-now": 6,
+    "build-now": 5,
+    "build-with-friction": 2,
     "not-buildable": 2,
-    "build-with-friction": 1,
     "needs-outreach": 1
    },
    "AI, Research and Media-native": {
@@ -10283,12 +10486,13 @@
     "self-serve-trial": 1
    },
    "Support and Helpdesk": {
-    "paid-plan": 6,
-    "self-serve-trial": 1,
-    "self-serve-free": 3
+    "self-serve-trial": 3,
+    "paid-plan": 5,
+    "self-serve-free": 2
    },
    "Communications and Messaging": {
-    "self-serve-free": 9,
+    "self-serve-free": 8,
+    "self-serve-trial": 1,
     "paid-plan": 1
    },
    "Marketing, Ads, Email and Social": {
@@ -10303,9 +10507,10 @@
     "approval-required": 2
    },
    "Data, SEO and Scraping": {
-    "paid-plan": 4,
-    "self-serve-trial": 1,
-    "self-serve-free": 5
+    "paid-plan": 3,
+    "self-serve-trial": 2,
+    "self-serve-free": 4,
+    "partner-gated": 1
    },
    "Developer, Infra and Data platforms": {
     "self-serve-free": 8,
@@ -10316,7 +10521,9 @@
     "paid-plan": 1
    },
    "Finance and Fintech": {
-    "self-serve-free": 8,
+    "self-serve-free": 6,
+    "approval-required": 1,
+    "no-public-api": 1,
     "paid-plan": 2
    },
    "AI, Research and Media-native": {
@@ -10781,6 +10988,279 @@
    }
   ]
  },
- "human": null,
- "headlines": null
+ "human": {
+  "n_apps": 20,
+  "fields": {
+   "auth_methods": {
+    "pass1": 0.7,
+    "pass2": 0.55
+   },
+   "access": {
+    "pass1": 0.65,
+    "pass2": 0.65
+   },
+   "api_type": {
+    "pass1": 0.95,
+    "pass2": 0.9
+   },
+   "mcp": {
+    "pass1": 0.7,
+    "pass2": 0.65
+   },
+   "verdict": {
+    "pass1": 0.75,
+    "pass2": 0.75
+   }
+  },
+  "misses": [
+   {
+    "app": "Podio",
+    "field": "auth_methods",
+    "agent": "Bearer/personal token; OAuth2",
+    "truth": "OAuth2",
+    "note": "All 4 auth flows are OAuth2 (app-token flow too); no separate personal-token method. API free on free accounts. Official MCP (beta) at mcp.podio.com by Progress."
+   },
+   {
+    "app": "Zendesk",
+    "field": "auth_methods",
+    "agent": "API key; Basic; OAuth2",
+    "truth": "Basic; Bearer/personal token; OAuth2",
+    "note": "OAuth (Bearer) + deprecated API token via Basic. Free 14-day trial gives API access (sponsored account only for Marketplace partners). Official Zendesk MCP server via Zendesk Bridge (EAP, account URL /mcp); Swifteq's Marketplace MCP is third-party."
+   },
+   {
+    "app": "Plain",
+    "field": "auth_methods",
+    "agent": "API key; OAuth2; Other",
+    "truth": "API key; OAuth2",
+    "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+   },
+   {
+    "app": "Shopify",
+    "field": "auth_methods",
+    "agent": "API key; Bearer/personal token; HMAC/signed request; JWT/service account; OAuth2",
+    "truth": "Bearer/personal token; OAuth2",
+    "note": "OAuth (Dev Dashboard apps) or admin custom-app token, sent as X-Shopify-Access-Token. Free Partner account + dev stores. REST Admin API is legacy since Oct 2024; new public apps must use GraphQL (so REST+GraphQL, GraphQL-first). Official Shopify Dev MCP (@shopify/dev-mcp)."
+   },
+   {
+    "app": "fanbasis",
+    "field": "auth_methods",
+    "agent": "None",
+    "truth": "Other",
+    "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+   },
+   {
+    "app": "MrScraper",
+    "field": "auth_methods",
+    "agent": "API key; Bearer/personal token; OAuth2",
+    "truth": "API key",
+    "note": "Only an API token from the dashboard (Token Plan); no OAuth or second token type. No free plan: 7-day trial with 1,000 tokens, card required; Starter USD 19/mo. REST API reference. Official MCP server (docs + mrscraper-com GitHub)."
+   },
+   {
+    "app": "Paygent Connect",
+    "field": "auth_methods",
+    "agent": "API key; Basic; Bearer/personal token",
+    "truth": "",
+    "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+   },
+   {
+    "app": "Otter AI",
+    "field": "auth_methods",
+    "agent": "OAuth2",
+    "truth": "API key",
+    "note": "Public API uses an API key created in Integrations > Developer, sent as Bearer; OAuth is only for the MCP server (agent mixed them up). Public API only on Enterprise plan (contact account manager) = enterprise agreement. REST api.otter.ai/v1. Official Otter MCP Server (OAuth)."
+   },
+   {
+    "app": "YouTube Transcript",
+    "field": "auth_methods",
+    "agent": "Bearer/personal token",
+    "truth": "API key",
+    "note": "Dashboard API key sent as Bearer (docs call it an API key; same rule as Plain/Otter). New accounts get 100 free credits, no card mentioned. REST /api/v2. Official TranscriptAPI YouTube MCP (docs MCP Overview)."
+   },
+   {
+    "app": "Zendesk",
+    "field": "access",
+    "agent": "paid-plan",
+    "truth": "self-serve-trial",
+    "note": "OAuth (Bearer) + deprecated API token via Basic. Free 14-day trial gives API access (sponsored account only for Marketplace partners). Official Zendesk MCP server via Zendesk Bridge (EAP, account URL /mcp); Swifteq's Marketplace MCP is third-party."
+   },
+   {
+    "app": "Plain",
+    "field": "access",
+    "agent": "self-serve-free",
+    "truth": "self-serve-trial",
+    "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+   },
+   {
+    "app": "Twilio",
+    "field": "access",
+    "agent": "self-serve-free",
+    "truth": "self-serve-trial",
+    "note": "HTTP Basic with API key SID/secret or Account SID/Auth Token; IAM docs list OAuth Apps. Free trial, no card, expires after 30 days, restricted; then pay-as-you-go. Official Twilio Alpha MCP (twilio-labs/mcp). Verdict friction = same trial rule as Zendesk/Plain."
+   },
+   {
+    "app": "MrScraper",
+    "field": "access",
+    "agent": "self-serve-free",
+    "truth": "self-serve-trial",
+    "note": "Only an API token from the dashboard (Token Plan); no OAuth or second token type. No free plan: 7-day trial with 1,000 tokens, card required; Starter USD 19/mo. REST API reference. Official MCP server (docs + mrscraper-com GitHub)."
+   },
+   {
+    "app": "Waterfall.io",
+    "field": "access",
+    "agent": "paid-plan",
+    "truth": "partner-gated",
+    "note": "API key in x-api-key header. 'Contact the team for API access and pricing'; no public rate card; book-a-call only = partner-gated. REST (api.waterfall.io/v1). No Waterfall.io MCP; Workato 'Waterfall Lead Enrichment MCP' is unrelated (name collision)."
+   },
+   {
+    "app": "Plaid",
+    "field": "access",
+    "agent": "self-serve-free",
+    "truth": "approval-required",
+    "note": "client_id + secret (body or PLAID-CLIENT-ID/PLAID-SECRET headers). Sandbox free with test Items only; Production (real data) must be requested via Dashboard with app/company profile + security questionnaire = approval. JSON over HTTPS, OpenAPI REST. Plaid has 2 official MCP servers (hosted Dashboard MCP needs Production approval; local AI coding toolkit MCP)."
+   },
+   {
+    "app": "Paygent Connect",
+    "field": "access",
+    "agent": "self-serve-free",
+    "truth": "no-public-api",
+    "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+   },
+   {
+    "app": "fanbasis",
+    "field": "api_type",
+    "agent": "None",
+    "truth": "SDK/CLI only",
+    "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+   },
+   {
+    "app": "Paygent Connect",
+    "field": "api_type",
+    "agent": "REST",
+    "truth": "None",
+    "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+   },
+   {
+    "app": "Plain",
+    "field": "mcp",
+    "agent": "none",
+    "truth": "official",
+    "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+   },
+   {
+    "app": "Aircall",
+    "field": "mcp",
+    "agent": "official",
+    "truth": "community",
+    "note": "Basic (API ID + token) and OAuth (OAuth needs approved tech partner). Full API access only from Professional plan; free trial exists. No Aircall-built MCP server (their MCP page is Aircall as MCP client); community servers exist (open-source @allo/aircall-mcp-server, StackOne, Zapier, Composio toolkit)."
+   },
+   {
+    "app": "fanbasis",
+    "field": "mcp",
+    "agent": "none",
+    "truth": "official",
+    "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+   },
+   {
+    "app": "Waterfall.io",
+    "field": "mcp",
+    "agent": "official",
+    "truth": "none",
+    "note": "API key in x-api-key header. 'Contact the team for API access and pricing'; no public rate card; book-a-call only = partner-gated. REST (api.waterfall.io/v1). No Waterfall.io MCP; Workato 'Waterfall Lead Enrichment MCP' is unrelated (name collision)."
+   },
+   {
+    "app": "GitHub",
+    "field": "mcp",
+    "agent": "community",
+    "truth": "official",
+    "note": "PAT (Bearer), GitHub App (JWT/installation tokens), OAuth app; Basic only for some app endpoints. Free account. REST + GraphQL. MCP is OFFICIAL: github/github-mcp-server ('GitHub's official MCP Server', hosted at api.githubcopilot.com/mcp); agent cited the community modelcontextprotocol/servers list instead."
+   },
+   {
+    "app": "Paygent Connect",
+    "field": "mcp",
+    "agent": "official",
+    "truth": "none",
+    "note": "No website, docs or listing found for Paygent Connect. Name collisions found and excluded: pagent.ai (A/B testing), paygent.to (AI cost control API), paygent.net (agent crypto wallet). NMI is white-label and does not sell to merchants directly, so Paygent Connect is likely an NMI reseller. Caveat: merchants may be able to use NMI gateway API (security key) via the reseller, which would make it needs-outreach, but this is unverified."
+   },
+   {
+    "app": "YouTube Transcript",
+    "field": "mcp",
+    "agent": "community",
+    "truth": "official",
+    "note": "Dashboard API key sent as Bearer (docs call it an API key; same rule as Plain/Otter). New accounts get 100 free credits, no card mentioned. REST /api/v2. Official TranscriptAPI YouTube MCP (docs MCP Overview)."
+   },
+   {
+    "app": "Plain",
+    "field": "verdict",
+    "agent": "build-now",
+    "truth": "build-with-friction",
+    "note": "Machine-user API key (Bearer header) + OAuth app; no 'Other'. No free plan: 7-day free trial then paid. GraphQL API. Official MCP at mcp.plain.com."
+   },
+   {
+    "app": "Twilio",
+    "field": "verdict",
+    "agent": "build-now",
+    "truth": "build-with-friction",
+    "note": "HTTP Basic with API key SID/secret or Account SID/Auth Token; IAM docs list OAuth Apps. Free trial, no card, expires after 30 days, restricted; then pay-as-you-go. Official Twilio Alpha MCP (twilio-labs/mcp). Verdict friction = same trial rule as Zendesk/Plain."
+   },
+   {
+    "app": "fanbasis",
+    "field": "verdict",
+    "agent": "not-buildable",
+    "truth": "needs-outreach",
+    "note": "Agent missed the rebrand: FanBasis is now Commas. Public Payment SDK (@fanbasis/checkout-core / checkout-react, iframe checkout) auth = checkoutSessionSecret + creatorId. Server API docs need seller login; APIs sold as 'Enterprise & APIs'. Commas MCP (beta) is official. Auth/API type beyond the SDK unverified (docs gated)."
+   },
+   {
+    "app": "MrScraper",
+    "field": "verdict",
+    "agent": "build-now",
+    "truth": "build-with-friction",
+    "note": "Only an API token from the dashboard (Token Plan); no OAuth or second token type. No free plan: 7-day trial with 1,000 tokens, card required; Starter USD 19/mo. REST API reference. Official MCP server (docs + mrscraper-com GitHub)."
+   },
+   {
+    "app": "Plaid",
+    "field": "verdict",
+    "agent": "build-now",
+    "truth": "build-with-friction",
+    "note": "client_id + secret (body or PLAID-CLIENT-ID/PLAID-SECRET headers). Sandbox free with test Items only; Production (real data) must be requested via Dashboard with app/company profile + security questionnaire = approval. JSON over HTTPS, OpenAPI REST. Plaid has 2 official MCP servers (hosted Dashboard MCP needs Production approval; local AI coding toolkit MCP)."
+   }
+  ],
+  "fixed_by_loop": [
+   {
+    "app": "fanbasis",
+    "field": "access",
+    "pass1": "no-public-api",
+    "final": "approval-required"
+   },
+   {
+    "app": "Zendesk",
+    "field": "mcp",
+    "pass1": "none",
+    "final": "official"
+   },
+   {
+    "app": "Harvest",
+    "field": "mcp",
+    "pass1": "none",
+    "final": "official"
+   },
+   {
+    "app": "Plaid",
+    "field": "mcp",
+    "pass1": "none",
+    "final": "official"
+   }
+  ],
+  "overall": {
+   "pass1": 0.75,
+   "pass2": 0.7
+  },
+  "n_checks": 100
+ },
+ "headlines": [
+  "<b>61 of 100</b> apps can be built as toolkits today with self-serve credentials. 31 more are buildable with friction (paid plan, approval or trial), 5 need a partnership or sales conversation, and 3 have no usable API.",
+  "<b>OAuth2</b> is the primary auth for 62% of apps and API keys for 25%. A toolkit platform that does OAuth2 and API keys well covers almost everything here.",
+  "<b>68%</b> of apps let a developer get credentials alone (58 free, 10 trial). The biggest gate is a <b>paid plan</b> (21 apps), then <b>app review or approval</b> (8). Only 2 are true sales gates.",
+  "<b>75</b> apps already ship an official MCP server. That is a sign the vendor wants agent traffic, and it makes these the easiest partnership conversations.",
+  "<b>Verification changed the story:</b> a human checked 20 random apps (100 fields) against live docs. The agent was <b>75%</b> right on its first pass but <b>70%</b> after its own re-research loop, which fixed 4 answers and broke 9 (fooled by look-alike company names, and padding auth lists). Its most common misses were calling <b>trial-only</b> products free and <b>missing official MCP servers</b>. Treat the access and MCP columns as directional."
+ ]
 }
